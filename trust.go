@@ -25,12 +25,12 @@ func checkTrusted(path string) error {
 	}
 
 	// a symlink in a safe directory may point into an unsafe one
-	real, err := filepath.EvalSymlinks(path)
+	resolved, err := filepath.EvalSymlinks(path)
 	if err != nil {
 		return err
 	}
-	if filepath.Dir(real) != filepath.Dir(path) {
-		return checkOwnedAndNotWritable(filepath.Dir(real), true)
+	if filepath.Dir(resolved) != filepath.Dir(path) {
+		return checkOwnedAndNotWritable(filepath.Dir(resolved), true)
 	}
 	return nil
 }
