@@ -44,9 +44,14 @@ func TestCheckTrusted(t *testing.T) {
 	}
 	chmod(dir, 0o700)
 
-	// root-owned system programs are fine
+	// root-owned system programs are fine; where /bin/sh isn't root's (the
+	// Nix build sandbox owns it by uid 65534) there is nothing to assert
 	if err := checkTrusted("/bin/sh"); err != nil {
-		t.Errorf("/bin/sh: %v", err)
+		if strings.Contains(err.Error(), "not by you or root") {
+			t.Logf("skipping /bin/sh check: %v", err)
+		} else {
+			t.Errorf("/bin/sh: %v", err)
+		}
 	}
 	if err := checkTrusted(filepath.Join(dir, "missing")); err == nil {
 		t.Error("missing file: no error")
