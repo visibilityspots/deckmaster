@@ -20,7 +20,7 @@
           src = nixpkgs.lib.cleanSource ./.;
 
           # Update when go.mod/go.sum change: set to nixpkgs.lib.fakeHash, build, copy the hash.
-          vendorHash = "sha256-kngnBr5zWe6m2WM6X42mFL/uKY9O1xZstkGWnBQwGFs=";
+          vendorHash = "sha256-IDyHhh3t1O261JnVMcrlCvq+Isix+3sHhNKzf3Iu+0w=";
 
           ldflags = [
             "-s"
