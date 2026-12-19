@@ -122,7 +122,6 @@ func notifySignals() {
 }
 
 func eventLoop(dev *streamdeck.Device, tch chan interface{}) error {
-
 	// long presses are detected on separate goroutines, but their actions run
 	// here, so only this goroutine writes to the device
 	holds := make(chan func(), 8)

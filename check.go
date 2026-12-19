@@ -16,7 +16,7 @@ func checkDevice(w io.Writer) *streamdeck.Device {
 	if devs, err := streamdeck.Devices(); err == nil {
 		for i := range devs {
 			if *device == "" || devs[i].Serial == *device {
-				fmt.Fprintf(w, "checking against device %s (%d keys, %d dials)\n",
+				_, _ = fmt.Fprintf(w, "checking against device %s (%d keys, %d dials)\n",
 					devs[i].Serial, devs[i].Keys, devs[i].Dials)
 				return &devs[i]
 			}
@@ -25,10 +25,10 @@ func checkDevice(w io.Writer) *streamdeck.Device {
 
 	dev, ok := checkLayouts[*layout]
 	if !ok {
-		fmt.Fprintf(w, "unknown layout %q, using plus\n", *layout)
+		_, _ = fmt.Fprintf(w, "unknown layout %q, using plus\n", *layout)
 		*layout, dev = "plus", checkLayouts["plus"]
 	}
-	fmt.Fprintf(w, "no matching device connected, checking against the %s layout\n", *layout)
+	_, _ = fmt.Fprintf(w, "no matching device connected, checking against the %s layout\n", *layout)
 	return &dev
 }
 
@@ -60,7 +60,7 @@ func checkDecks(dev *streamdeck.Device, start string, w io.Writer) int {
 	problems := 0
 	report := func(format string, a ...interface{}) {
 		problems++
-		fmt.Fprintf(w, "  error: "+format+"\n", a...)
+		_, _ = fmt.Fprintf(w, "  error: "+format+"\n", a...)
 	}
 
 	old := unknownKeys
@@ -81,7 +81,7 @@ func checkDecks(dev *streamdeck.Device, start string, w io.Writer) int {
 		path := queue[0]
 		queue = queue[1:]
 
-		fmt.Fprintln(w, path)
+		_, _ = fmt.Fprintln(w, path)
 		before := problems
 		// the config alone, to report its unknown keys once and to follow its
 		// links even if the deck doesn't load on the device
@@ -123,7 +123,7 @@ func checkDecks(dev *streamdeck.Device, start string, w io.Writer) int {
 		}
 
 		if problems == before {
-			fmt.Fprintln(w, "  ok")
+			_, _ = fmt.Fprintln(w, "  ok")
 		}
 	}
 
